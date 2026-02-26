@@ -39,7 +39,7 @@ printf "$converted" | wl-copy
 
 
 if [ -z "$converted" ]; then
-  notify-send -i config-language-symbolic "УВЫ" "Что-то пошло не так, и раскладку изменить не удалось"
+  notify-send -i am-dialog-warning-symbolic "УВЫ" "Что-то пошло не так, и раскладку изменить не удалось"
 fi
 
 notify-send -i config-language-symbolic "Регистр текста изменен" "Преобразованный текст скопирован в буфер обмена."
