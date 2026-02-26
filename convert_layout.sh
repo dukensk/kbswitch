@@ -1,8 +1,5 @@
 #!/bin/sh
-
-# switch-layout-kde.sh — смена раскладки выделенного текста для KDE Wayland
-# Зависимости: wl-clipboard, wtype, awk (обычно установлен), notify-send (опционально)
-
+# Скрипт для смены раскладки выделенного текста для KDE Wayland
 
 text=$(wl-paste --primary 2>/dev/null || wl-paste 2>/dev/null)
 
@@ -10,7 +7,6 @@ if [ -z "$text" ]; then
     notify-send -i am-dialog-warning-symbolic "ШТОШ" "Не удалось скопировать текст (возможно, ничего и не выделено), а буфер обмена пуст."
     exit 1
 fi
-
 
 # ----- Автоопределение раскладки (как в предыдущем ответе) -----
 count_chars() {

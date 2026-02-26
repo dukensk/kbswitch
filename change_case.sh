@@ -1,5 +1,5 @@
 #!/bin/bash
-# Переключение регистра выделенного текста
+# Скрипт для переключения регистра выделенного текста
 
 text=$(wl-paste --primary 2>/dev/null || wl-paste 2>/dev/null)
 
@@ -35,8 +35,6 @@ swap_case() {
 converted=$(swap_case "$text")
 
 printf "$converted" | wl-copy
-
-
 
 if [ -z "$converted" ]; then
   notify-send -i am-dialog-warning-symbolic "УВЫ" "Что-то пошло не так, и раскладку изменить не удалось"
